@@ -42,5 +42,11 @@ namespace SupplyChain.Dao
             CancellationToken cancellationToken = default);
 
 
+        Task<IReadOnlyList<int>> GetOrderIdsByShipmentIdAsync(
+            int shipmentId,
+            CancellationToken cancellationToken = default);
+
+
+
     }
 }

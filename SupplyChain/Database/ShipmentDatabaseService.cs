@@ -383,5 +383,38 @@ namespace SupplyChain.Database
         }
 
 
+        public async Task<IReadOnlyList<int>> GetOrderIdsByShipmentIdAsync(
+            int shipmentId,
+            CancellationToken cancellationToken = default)
+        {
+            List<int> orderIds = new List<int>();
+
+            await using SqlConnection connection =
+                await _connectionFactory.CreateOpenConnectionAsync(
+                    cancellationToken);
+
+            const string query = @"
+        SELECT OrderId
+        FROM ShipmentOrders
+        WHERE ShipmentId = @ShipmentId
+        ORDER BY OrderId;";
+
+            await using SqlCommand command =
+                new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@ShipmentId", shipmentId);
+
+            await using SqlDataReader reader =
+                await command.ExecuteReaderAsync(cancellationToken);
+
+            while (await reader.ReadAsync(cancellationToken))
+            {
+                orderIds.Add(reader.GetInt32(0));
+            }
+
+            return orderIds;
+        }
+
+
     }
 }

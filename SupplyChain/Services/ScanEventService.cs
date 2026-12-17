@@ -41,94 +41,18 @@ namespace SupplyChain.Services
                     shipmentId, cancellationToken);
 
             if (shipment == null)
-                throw new InvalidOperationException(
-                    "Shipment not found.");
+                throw new InvalidOperationException("Shipment not found.");
 
             if (shipment.Status == "Delivered")
                 throw new InvalidOperationException(
                     "Delivered shipments cannot be modified.");
 
             Hub? hub =
-                await _hubDao.GetByIdAsync(hubId, cancellationToken);
+                await _hubDao.GetByIdAsync(
+                    hubId, cancellationToken);
 
             if (hub == null)
                 throw new InvalidOperationException("Hub not found.");
-
-            IReadOnlyList<ScanEvent> history =
-                await _scanEventDao.GetByShipmentIdAsync(
-                    shipmentId, cancellationToken);
-
-            string newStatus;
-            bool setDispatchTime = false;
-
-            if (history.Count == 0)
-            {
-                if (scanType != "Departure" ||
-                    hubId != shipment.OriginHubId)
-                {
-                    throw new InvalidOperationException(
-                        "The first scan must be a departure from the origin hub.");
-                }
-
-                newStatus = "InTransit";
-                setDispatchTime = true;
-            }
-            else
-            {
-                ScanEvent lastScan = history[history.Count - 1];
-
-                if (lastScan.ScanType == "Departure")
-                {
-                    if (scanType != "Arrival")
-                    {
-                        throw new InvalidOperationException(
-                            "An arrival scan is required after departure.");
-                    }
-
-                    if (hubId == lastScan.HubId)
-                    {
-                        throw new InvalidOperationException(
-                            "Arrival hub must differ from departure hub.");
-                    }
-
-                    if (hubId == shipment.OriginHubId)
-                    {
-                        throw new InvalidOperationException(
-                            "Shipment cannot return to its origin hub.");
-                    }
-
-                    if (hubId == shipment.DestinationHubId)
-                    {
-                        newStatus = "OutForDelivery";
-                    }
-                    else
-                    {
-                        newStatus = "InTransit";
-                    }
-                }
-                else
-                {
-                    if (scanType != "Departure")
-                    {
-                        throw new InvalidOperationException(
-                            "A departure scan is required after arrival.");
-                    }
-
-                    if (hubId != lastScan.HubId)
-                    {
-                        throw new InvalidOperationException(
-                            "Departure must be from the hub where the shipment arrived.");
-                    }
-
-                    if (hubId == shipment.DestinationHubId)
-                    {
-                        throw new InvalidOperationException(
-                            "Shipment has reached its destination and cannot depart again.");
-                    }
-
-                    newStatus = "InTransit";
-                }
-            }
 
             ScanEvent scanEvent = new ScanEvent
             {
@@ -138,11 +62,9 @@ namespace SupplyChain.Services
                 ScanTime = DateTime.Now
             };
 
+            // Database validates the sequence under a shipment lock.
             return await _scanEventDao.RecordScanAsync(
-                scanEvent,
-                newStatus,
-                setDispatchTime,
-                cancellationToken);
+                scanEvent, cancellationToken);
         }
 
         public async Task<IReadOnlyList<ScanEvent>> GetScanHistoryAsync(
@@ -157,8 +79,7 @@ namespace SupplyChain.Services
                     shipmentId, cancellationToken);
 
             if (shipment == null)
-                throw new InvalidOperationException(
-                    "Shipment not found.");
+                throw new InvalidOperationException("Shipment not found.");
 
             return await _scanEventDao.GetByShipmentIdAsync(
                 shipmentId, cancellationToken);
@@ -176,8 +97,7 @@ namespace SupplyChain.Services
                     shipmentId, cancellationToken);
 
             if (shipment == null)
-                throw new InvalidOperationException(
-                    "Shipment not found.");
+                throw new InvalidOperationException("Shipment not found.");
 
             if (shipment.Status != "OutForDelivery")
                 throw new InvalidOperationException(
@@ -192,9 +112,8 @@ namespace SupplyChain.Services
                 throw new InvalidOperationException(
                     "Delivery confirmation failed. Please check the shipment status.");
 
-            Console.WriteLine("Shipment marked as delivered successfully!");
+            Console.WriteLine(
+                "Shipment marked as delivered successfully!");
         }
-
-
     }
 }

@@ -9,10 +9,11 @@ namespace SupplyChain.Dao
             int shipmentId,
             CancellationToken cancellationToken = default);
 
+
+
         Task<int> RecordScanAsync(
             ScanEvent scanEvent,
-            string newShipmentStatus,
-            bool setDispatchTime,
             CancellationToken cancellationToken = default);
+
     }
 }

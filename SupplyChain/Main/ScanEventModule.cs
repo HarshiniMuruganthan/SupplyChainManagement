@@ -26,6 +26,7 @@ namespace SupplyChain.Main
                 Console.WriteLine("----------------------------------------");
                 Console.WriteLine("1. Record Scan Event");
                 Console.WriteLine("2. View Shipment Scan History");
+                Console.WriteLine("3. Confirm Shipment Delivery");
                 Console.WriteLine("0. Back to Main Menu");
                 Console.Write("Enter your choice: ");
 

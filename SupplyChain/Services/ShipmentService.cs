@@ -30,93 +30,55 @@ namespace SupplyChain.Services
             CancellationToken cancellationToken = default)
         {
             if (shipment == null)
-            {
                 throw new ArgumentNullException(nameof(shipment));
-            }
 
-            // Validate tracking number
             if (string.IsNullOrWhiteSpace(shipment.TrackingNumber))
-            {
-                throw new ArgumentException(
-                    "Tracking number is required.");
-            }
+                throw new ArgumentException("Tracking number is required.");
 
-            // Validate carrier ID
             if (shipment.CarrierId <= 0)
-            {
-                throw new ArgumentException(
-                    "Invalid carrier ID.");
-            }
+                throw new ArgumentException("Invalid carrier ID.");
 
-            // Validate hub IDs
             if (shipment.OriginHubId <= 0 ||
                 shipment.DestinationHubId <= 0)
-            {
-                throw new ArgumentException(
-                    "Invalid hub ID.");
-            }
+                throw new ArgumentException("Invalid hub ID.");
 
             if (shipment.OriginHubId == shipment.DestinationHubId)
-            {
                 throw new ArgumentException(
                     "Origin and destination hubs must be different.");
-            }
 
-            // Validate ETA
             if (shipment.ETA <= DateTime.Now)
-            {
-                throw new ArgumentException(
-                    "ETA must be in the future.");
-            }
+                throw new ArgumentException("ETA must be in the future.");
 
-            // Validate order list
             if (orderIds == null || orderIds.Count == 0)
-            {
                 throw new ArgumentException(
                     "At least one order must be selected.");
-            }
 
             if (orderIds.Any(id => id <= 0))
-            {
                 throw new ArgumentException(
                     "Order IDs must be greater than zero.");
-            }
 
             if (orderIds.Distinct().Count() != orderIds.Count)
-            {
                 throw new ArgumentException(
                     "Duplicate order IDs are not allowed.");
-            }
 
-            // Check whether carrier exists
             Carrier? carrier = await _carrierDao.GetByIdAsync(
                 shipment.CarrierId, cancellationToken);
 
             if (carrier == null)
-            {
-                throw new InvalidOperationException(
-                    "Carrier does not exist.");
-            }
+                throw new InvalidOperationException("Carrier does not exist.");
 
-            // Check whether origin hub exists
             Hub? originHub = await _hubDao.GetByIdAsync(
                 shipment.OriginHubId, cancellationToken);
 
             if (originHub == null)
-            {
-                throw new InvalidOperationException(
-                    "Origin hub does not exist.");
-            }
+                throw new InvalidOperationException("Origin hub does not exist.");
 
-            // Check whether destination hub exists
             Hub? destinationHub = await _hubDao.GetByIdAsync(
                 shipment.DestinationHubId, cancellationToken);
 
             if (destinationHub == null)
-            {
                 throw new InvalidOperationException(
                     "Destination hub does not exist.");
-            }
 
             // Check all selected orders
             bool hasFragileOrder = false;
@@ -127,32 +89,24 @@ namespace SupplyChain.Services
                     orderId, cancellationToken);
 
                 if (order == null)
-                {
                     throw new InvalidOperationException(
                         $"Order ID {orderId} does not exist.");
-                }
 
                 if (order.IsFragile)
-                {
                     hasFragileOrder = true;
-                }
             }
 
             // BR3: Fragile orders require a certified carrier
             if (hasFragileOrder && !carrier.FragileCertified)
-            {
                 throw new InvalidOperationException(
                     "This shipment contains fragile orders. " +
                     "Select a fragile-certified carrier.");
-            }
 
-            // Set initial shipment values
             shipment.CreatedAt = DateTime.Now;
             shipment.DispatchTime = null;
             shipment.DeliveredAt = null;
             shipment.Status = "Created";
 
-            // Save shipment and linked orders
             return await _shipmentDao.CreateShipmentAsync(
                 shipment, orderIds, cancellationToken);
         }
@@ -163,10 +117,8 @@ namespace SupplyChain.Services
             CancellationToken cancellationToken = default)
         {
             if (shipmentId <= 0)
-            {
                 throw new ArgumentException(
                     "Shipment ID must be greater than zero.");
-            }
 
             return await _shipmentDao.GetByIdAsync(
                 shipmentId, cancellationToken);
@@ -178,10 +130,8 @@ namespace SupplyChain.Services
             CancellationToken cancellationToken = default)
         {
             if (string.IsNullOrWhiteSpace(trackingNumber))
-            {
                 throw new ArgumentException(
                     "Tracking number is required.");
-            }
 
             return await _shipmentDao.GetByTrackingNumberAsync(
                 trackingNumber.Trim(), cancellationToken);
@@ -200,43 +150,36 @@ namespace SupplyChain.Services
             CancellationToken cancellationToken = default)
         {
             if (shipment == null)
-            {
                 throw new ArgumentNullException(nameof(shipment));
-            }
 
             if (shipment.ShipmentId <= 0)
-            {
-                throw new ArgumentException(
-                    "Invalid shipment ID.");
-            }
+                throw new ArgumentException("Invalid shipment ID.");
 
             Shipment? existingShipment =
                 await _shipmentDao.GetByIdAsync(
                     shipment.ShipmentId, cancellationToken);
 
             if (existingShipment == null)
-            {
                 return false;
-            }
 
             // BR4: Delivered shipments cannot be modified
             if (existingShipment.Status == "Delivered")
-            {
                 throw new InvalidOperationException(
                     "Delivered shipments cannot be modified.");
-            }
 
             if (string.IsNullOrWhiteSpace(shipment.TrackingNumber))
-            {
                 throw new ArgumentException(
                     "Tracking number is required.");
-            }
+
+            if (shipment.CarrierId <= 0 ||
+                shipment.OriginHubId <= 0 ||
+                shipment.DestinationHubId <= 0)
+                throw new ArgumentException(
+                    "Invalid carrier or hub ID.");
 
             if (shipment.OriginHubId == shipment.DestinationHubId)
-            {
                 throw new ArgumentException(
                     "Origin and destination hubs must be different.");
-            }
 
             Carrier? carrier = await _carrierDao.GetByIdAsync(
                 shipment.CarrierId, cancellationToken);
@@ -249,10 +192,34 @@ namespace SupplyChain.Services
 
             if (carrier == null || originHub == null ||
                 destinationHub == null)
-            {
                 throw new InvalidOperationException(
                     "Invalid carrier or hub selection.");
+
+            // BR3: Retrieve the orders already linked to this shipment
+            IReadOnlyList<int> existingOrderIds =
+                await _shipmentDao.GetOrderIdsByShipmentIdAsync(
+                    shipment.ShipmentId, cancellationToken);
+
+            bool hasFragileOrder = false;
+
+            foreach (int orderId in existingOrderIds)
+            {
+                Order? order = await _orderDao.GetByIdAsync(
+                    orderId, cancellationToken);
+
+                if (order == null)
+                    throw new InvalidOperationException(
+                        $"Order ID {orderId} does not exist.");
+
+                if (order.IsFragile)
+                    hasFragileOrder = true;
             }
+
+            // Reject an uncertified carrier for fragile shipments
+            if (hasFragileOrder && !carrier.FragileCertified)
+                throw new InvalidOperationException(
+                    "This shipment contains fragile orders. " +
+                    "Select a fragile-certified carrier.");
 
             // Preserve creation date
             shipment.CreatedAt = existingShipment.CreatedAt;
