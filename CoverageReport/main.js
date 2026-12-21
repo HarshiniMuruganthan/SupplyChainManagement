@@ -306,7 +306,7 @@ var assemblies = [
       { "name": "SupplyChain.Entity.Hub", "rp": "SupplyChain_Hub.html", "cl": 3, "ucl": 0, "cal": 3, "tl": 12, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "SupplyChain.Entity.Order", "rp": "SupplyChain_Order.html", "cl": 6, "ucl": 0, "cal": 6, "tl": 18, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "SupplyChain.Entity.RouteTransitReport", "rp": "SupplyChain_RouteTransitReport.html", "cl": 6, "ucl": 0, "cal": 6, "tl": 13, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "SupplyChain.Entity.ScanEvent", "rp": "SupplyChain_ScanEvent.html", "cl": 4, "ucl": 1, "cal": 5, "tl": 16, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "SupplyChain.Entity.ScanEvent", "rp": "SupplyChain_ScanEvent.html", "cl": 5, "ucl": 0, "cal": 5, "tl": 16, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "SupplyChain.Entity.Shipment", "rp": "SupplyChain_Shipment.html", "cl": 10, "ucl": 0, "cal": 10, "tl": 26, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "SupplyChain.Entity.ShipmentOrder", "rp": "SupplyChain_ShipmentOrder.html", "cl": 0, "ucl": 2, "cal": 2, "tl": 10, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "SupplyChain.Main.CarrierModule", "rp": "SupplyChain_CarrierModule.html", "cl": 0, "ucl": 158, "cal": 158, "tl": 244, "cb": 0, "tb": 42, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
@@ -318,14 +318,14 @@ var assemblies = [
       { "name": "SupplyChain.Main.ScanEventModule", "rp": "SupplyChain_ScanEventModule.html", "cl": 0, "ucl": 107, "cal": 107, "tl": 175, "cb": 0, "tb": 24, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "SupplyChain.Main.ShipmentModule", "rp": "SupplyChain_ShipmentModule.html", "cl": 0, "ucl": 200, "cal": 200, "tl": 302, "cb": 0, "tb": 58, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "SupplyChain.Program", "rp": "SupplyChain_Program.html", "cl": 0, "ucl": 151, "cal": 151, "tl": 244, "cb": 0, "tb": 28, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "SupplyChain.Services.CarrierService", "rp": "SupplyChain_CarrierService.html", "cl": 22, "ucl": 28, "cal": 50, "tl": 92, "cb": 6, "tb": 16, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "SupplyChain.Services.CustomerService", "rp": "SupplyChain_CustomerService.html", "cl": 23, "ucl": 52, "cal": 75, "tl": 130, "cb": 10, "tb": 34, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "SupplyChain.Services.ExceptionCaseService", "rp": "SupplyChain_ExceptionCaseService.html", "cl": 66, "ucl": 34, "cal": 100, "tl": 163, "cb": 10, "tb": 24, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "SupplyChain.Services.HubService", "rp": "SupplyChain_HubService.html", "cl": 16, "ucl": 31, "cal": 47, "tl": 88, "cb": 4, "tb": 14, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "SupplyChain.Services.OrderService", "rp": "SupplyChain_OrderService.html", "cl": 38, "ucl": 46, "cal": 84, "tl": 158, "cb": 14, "tb": 30, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "SupplyChain.Services.CarrierService", "rp": "SupplyChain_CarrierService.html", "cl": 40, "ucl": 10, "cal": 50, "tl": 92, "cb": 12, "tb": 16, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "SupplyChain.Services.CustomerService", "rp": "SupplyChain_CustomerService.html", "cl": 72, "ucl": 3, "cal": 75, "tl": 130, "cb": 30, "tb": 34, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "SupplyChain.Services.ExceptionCaseService", "rp": "SupplyChain_ExceptionCaseService.html", "cl": 95, "ucl": 5, "cal": 100, "tl": 163, "cb": 21, "tb": 24, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "SupplyChain.Services.HubService", "rp": "SupplyChain_HubService.html", "cl": 41, "ucl": 6, "cal": 47, "tl": 88, "cb": 12, "tb": 14, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "SupplyChain.Services.OrderService", "rp": "SupplyChain_OrderService.html", "cl": 78, "ucl": 6, "cal": 84, "tl": 158, "cb": 27, "tb": 30, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "SupplyChain.Services.ReportService", "rp": "SupplyChain_ReportService.html", "cl": 16, "ucl": 0, "cal": 16, "tl": 43, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "SupplyChain.Services.ScanEventService", "rp": "SupplyChain_ScanEventService.html", "cl": 51, "ucl": 21, "cal": 72, "tl": 119, "cb": 13, "tb": 26, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "SupplyChain.Services.ShipmentService", "rp": "SupplyChain_ShipmentService.html", "cl": 96, "ucl": 47, "cal": 143, "tl": 231, "cb": 44, "tb": 74, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "SupplyChain.Services.ScanEventService", "rp": "SupplyChain_ScanEventService.html", "cl": 72, "ucl": 0, "cal": 72, "tl": 119, "cb": 26, "tb": 26, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "SupplyChain.Services.ShipmentService", "rp": "SupplyChain_ShipmentService.html", "cl": 128, "ucl": 15, "cal": 143, "tl": 231, "cb": 62, "tb": 74, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "SupplyChain.Util.DbConnectionFactory", "rp": "SupplyChain_DbConnectionFactory.html", "cl": 0, "ucl": 17, "cal": 17, "tl": 37, "cb": 0, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
     ]},
 ];
@@ -366,12 +366,6 @@ var riskHotspots = [
     ]},
   {
     "assembly": "SupplyChain", "class": "SupplyChain.Main.ShipmentModule", "reportPath": "SupplyChain_ShipmentModule.html", "methodName": "UpdateShipmentAsync()", "methodShortName": "UpdateShipmentAsync()", "fileIndex": 0, "line": 221,
-    "metrics": [
-      { "value": 272, "exceeded": true },
-      { "value": 16, "exceeded": true },
-    ]},
-  {
-    "assembly": "SupplyChain", "class": "SupplyChain.Services.CustomerService", "reportPath": "SupplyChain_CustomerService.html", "methodName": "UpdateCustomerAsync()", "methodShortName": "UpdateCustomerAsync()", "fileIndex": 0, "line": 84,
     "metrics": [
       { "value": 272, "exceeded": true },
       { "value": 16, "exceeded": true },
@@ -437,18 +431,6 @@ var riskHotspots = [
       { "value": 10, "exceeded": false },
     ]},
   {
-    "assembly": "SupplyChain", "class": "SupplyChain.Services.OrderService", "reportPath": "SupplyChain_OrderService.html", "methodName": "UpdateOrderAsync()", "methodShortName": "UpdateOrderAsync()", "fileIndex": 0, "line": 109,
-    "metrics": [
-      { "value": 110, "exceeded": true },
-      { "value": 10, "exceeded": false },
-    ]},
-  {
-    "assembly": "SupplyChain", "class": "SupplyChain.Services.ShipmentService", "reportPath": "SupplyChain_ShipmentService.html", "methodName": "CreateShipmentAsync()", "methodShortName": "CreateShipmentAsync()", "fileIndex": 0, "line": 31,
-    "metrics": [
-      { "value": 74, "exceeded": true },
-      { "value": 38, "exceeded": true },
-    ]},
-  {
     "assembly": "SupplyChain", "class": "SupplyChain.Database.ShipmentDatabaseService", "reportPath": "SupplyChain_ShipmentDatabaseService.html", "methodName": "CreateShipmentAsync()", "methodShortName": "CreateShipmentAsync()", "fileIndex": 0, "line": 24,
     "metrics": [
       { "value": 72, "exceeded": true },
@@ -477,12 +459,6 @@ var riskHotspots = [
     "metrics": [
       { "value": 72, "exceeded": true },
       { "value": 8, "exceeded": false },
-    ]},
-  {
-    "assembly": "SupplyChain", "class": "SupplyChain.Services.ShipmentService", "reportPath": "SupplyChain_ShipmentService.html", "methodName": "UpdateShipmentAsync()", "methodShortName": "UpdateShipmentAsync()", "fileIndex": 0, "line": 151,
-    "metrics": [
-      { "value": 48, "exceeded": true },
-      { "value": 34, "exceeded": true },
     ]},
   {
     "assembly": "SupplyChain", "class": "SupplyChain.Database.ShipmentDatabaseService", "reportPath": "SupplyChain_ShipmentDatabaseService.html", "methodName": "MarkAsDeliveredAsync()", "methodShortName": "MarkAsDeliveredAsync()", "fileIndex": 0, "line": 304,
@@ -515,10 +491,22 @@ var riskHotspots = [
       { "value": 6, "exceeded": false },
     ]},
   {
-    "assembly": "SupplyChain", "class": "SupplyChain.Services.CustomerService", "reportPath": "SupplyChain_CustomerService.html", "methodName": "AddCustomerAsync()", "methodShortName": "AddCustomerAsync()", "fileIndex": 0, "line": 19,
+    "assembly": "SupplyChain", "class": "SupplyChain.Services.ShipmentService", "reportPath": "SupplyChain_ShipmentService.html", "methodName": "UpdateShipmentAsync()", "methodShortName": "UpdateShipmentAsync()", "fileIndex": 0, "line": 151,
+    "metrics": [
+      { "value": 41, "exceeded": true },
+      { "value": 34, "exceeded": true },
+    ]},
+  {
+    "assembly": "SupplyChain", "class": "SupplyChain.Services.ShipmentService", "reportPath": "SupplyChain_ShipmentService.html", "methodName": "CreateShipmentAsync()", "methodShortName": "CreateShipmentAsync()", "fileIndex": 0, "line": 31,
     "metrics": [
       { "value": 39, "exceeded": true },
-      { "value": 14, "exceeded": false },
+      { "value": 38, "exceeded": true },
+    ]},
+  {
+    "assembly": "SupplyChain", "class": "SupplyChain.Services.CustomerService", "reportPath": "SupplyChain_CustomerService.html", "methodName": "UpdateCustomerAsync()", "methodShortName": "UpdateCustomerAsync()", "fileIndex": 0, "line": 84,
+    "metrics": [
+      { "value": 17, "exceeded": false },
+      { "value": 16, "exceeded": true },
     ]},
 ];
 
