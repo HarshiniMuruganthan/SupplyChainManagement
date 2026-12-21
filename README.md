@@ -278,7 +278,7 @@ The database is populated with demonstration records, including:
 
 These records support demonstration of shipment creation, tracking, delivery confirmation, delay detection and reporting.
 
-## 15. Assumptions
+## 15. Functionalities
 
 - The application is designed for logistics operators and dispatchers.
 - Shipment tracking is maintained through hub scan events.
@@ -289,13 +289,8 @@ These records support demonstration of shipment creation, tracking, delivery con
 - Freight charges are calculated using the configured weight slabs.
 - SQL Server is used as the persistent data store.
 
-## 16. AI Assistance
 
-AI assistance was used during development for guidance, debugging, code review, documentation and understanding implementation concepts.
-
-All implemented functionality and business rules should be understood and explainable by the developer.
-
-## 17. Conclusion
+## 16. Conclusion
 
 The Supply Chain Shipment Tracking and Exception Manager provides a structured solution for managing logistics operations.
 
