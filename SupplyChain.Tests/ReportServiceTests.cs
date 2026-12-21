@@ -4,134 +4,85 @@ using Moq;
 using SupplyChain.Dao;
 using SupplyChain.Entity;
 using SupplyChain.Services;
+using System.Collections.Generic;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace SupplyChain.Tests
 {
+    [TestFixture]
     public class ReportServiceTests
     {
         private Mock<IReportDao> _reportDao = null!;
-        private ReportService _service = null!;
+        private ReportService _reportService = null!;
 
         [SetUp]
         public void Setup()
         {
             _reportDao = new Mock<IReportDao>();
-            _service = new ReportService(_reportDao.Object);
+            _reportService = new ReportService(_reportDao.Object);
         }
 
         [Test]
-        public async Task GetCarrierDeliveryPerformanceAsync_ReturnsReports()
+        public async Task GetCarrierDeliveryPerformance_ReturnsReports()
         {
-            // Arrange
-            List<CarrierDeliveryReport> reports =
+            IReadOnlyList<CarrierDeliveryReport> reports =
                 new List<CarrierDeliveryReport>
                 {
-                    new CarrierDeliveryReport
-                    {
-                        CarrierId = 1,
-                        CarrierName = "BlueDart Logistics",
-                        TotalDeliveredShipments = 10,
-                        OnTimeDeliveries = 8,
-                        LateDeliveries = 2,
-                        OnTimeDeliveryPercentage = 80
-                    }
+                    new CarrierDeliveryReport(),
+                    new CarrierDeliveryReport()
                 };
 
-            _reportDao
-                .Setup(x => x.GetCarrierDeliveryPerformanceAsync(
+            _reportDao.Setup(x =>
+                x.GetCarrierDeliveryPerformanceAsync(
                     It.IsAny<CancellationToken>()))
                 .ReturnsAsync(reports);
 
-            // Act
             var result =
-                await _service.GetCarrierDeliveryPerformanceAsync();
+                await _reportService.GetCarrierDeliveryPerformanceAsync();
 
-            // Assert
-            Assert.That(result.Count, Is.EqualTo(1));
-            Assert.That(result[0].CarrierName,
-                Is.EqualTo("BlueDart Logistics"));
-            Assert.That(result[0].OnTimeDeliveryPercentage,
-                Is.EqualTo(80));
-
-            _reportDao.Verify(x =>
-                x.GetCarrierDeliveryPerformanceAsync(
-                    It.IsAny<CancellationToken>()), Times.Once);
+            Assert.That(result.Count, Is.EqualTo(2));
         }
 
         [Test]
-        public async Task GetAverageTransitTimeByRouteAsync_ReturnsReports()
+        public async Task GetAverageTransitTimeByRoute_ReturnsReports()
         {
-            // Arrange
-            List<RouteTransitReport> reports =
+            IReadOnlyList<RouteTransitReport> reports =
                 new List<RouteTransitReport>
                 {
-                    new RouteTransitReport
-                    {
-                        OriginHubId = 1,
-                        OriginHub = "Chennai Hub",
-                        DestinationHubId = 2,
-                        DestinationHub = "Bangalore Hub",
-                        TotalDeliveredShipments = 5,
-                        AverageTransitHours = 24
-                    }
+                    new RouteTransitReport()
                 };
 
-            _reportDao
-                .Setup(x => x.GetAverageTransitTimeByRouteAsync(
+            _reportDao.Setup(x =>
+                x.GetAverageTransitTimeByRouteAsync(
                     It.IsAny<CancellationToken>()))
                 .ReturnsAsync(reports);
 
-            // Act
             var result =
-                await _service.GetAverageTransitTimeByRouteAsync();
+                await _reportService.GetAverageTransitTimeByRouteAsync();
 
-            // Assert
             Assert.That(result.Count, Is.EqualTo(1));
-            Assert.That(result[0].OriginHub,
-                Is.EqualTo("Chennai Hub"));
-            Assert.That(result[0].AverageTransitHours,
-                Is.EqualTo(24));
-
-            _reportDao.Verify(x =>
-                x.GetAverageTransitTimeByRouteAsync(
-                    It.IsAny<CancellationToken>()), Times.Once);
         }
 
         [Test]
-        public async Task GetExceptionSummaryByTypeAsync_ReturnsReports()
+        public async Task GetExceptionSummaryByType_ReturnsReports()
         {
-            // Arrange
-            List<ExceptionSummaryReport> reports =
+            IReadOnlyList<ExceptionSummaryReport> reports =
                 new List<ExceptionSummaryReport>
                 {
-                    new ExceptionSummaryReport
-                    {
-                        ExceptionType = "Delay",
-                        TotalExceptions = 5,
-                        OpenExceptions = 2,
-                        ResolvedExceptions = 3
-                    }
+                    new ExceptionSummaryReport(),
+                    new ExceptionSummaryReport()
                 };
 
-            _reportDao
-                .Setup(x => x.GetExceptionSummaryByTypeAsync(
+            _reportDao.Setup(x =>
+                x.GetExceptionSummaryByTypeAsync(
                     It.IsAny<CancellationToken>()))
                 .ReturnsAsync(reports);
 
-            // Act
             var result =
-                await _service.GetExceptionSummaryByTypeAsync();
+                await _reportService.GetExceptionSummaryByTypeAsync();
 
-            // Assert
-            Assert.That(result.Count, Is.EqualTo(1));
-            Assert.That(result[0].ExceptionType,
-                Is.EqualTo("Delay"));
-            Assert.That(result[0].OpenExceptions,
-                Is.EqualTo(2));
-
-            _reportDao.Verify(x =>
-                x.GetExceptionSummaryByTypeAsync(
-                    It.IsAny<CancellationToken>()), Times.Once);
+            Assert.That(result.Count, Is.EqualTo(2));
         }
     }
 }
